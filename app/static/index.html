@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>孙晨恩的软工作业1</title>
+  <link rel="icon" href="/static/favicon.ico" />
+  <style>
+    :root{
+      --bg:#0a0f1a; --ink1:#0b1324; --ink2:#0e1a2f; --ink3:#0a1e2a;
+      --t1:#1a3a6a; --t2:#2b2f6f; --t3:#1d4d4f; --t4:#2c1f5a;
+      --panel:#0f1629; --panel-2:#121b33;
+      --muted:#9aa6b2; --text:#e6edf3;
+      --acc:#22c55e; --acc2:#3b82f6; --danger:#ef4444;
+      --bord:#22304a; --shadow:rgba(0,0,0,.38); --hover:rgba(255,255,255,.06);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#eef3f9; --ink1:#e9f0fb; --ink2:#e7eefb; --ink3:#edf3fd;
+        --t1:#cfe1ff; --t2:#e3d8ff; --t3:#cfeff0; --t4:#ddd3ff;
+        --panel:#ffffff; --panel-2:#f7f9fe;
+        --text:#0f172a; --muted:#66758b;
+        --bord:#e3e9f3; --shadow:rgba(0,0,0,.08); --hover:rgba(2,6,23,.06);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1100px 700px at 10% -10%, color-mix(in srgb, var(--t1), transparent 30%) 0%, transparent 60%),
+        radial-gradient(1000px 600px at 110% -10%, color-mix(in srgb, var(--t2), transparent 20%) 0%, transparent 58%),
+        radial-gradient(900px 600px at -10% 110%, color-mix(in srgb, var(--t3), transparent 25%) 0%, transparent 58%),
+        radial-gradient(900px 600px at 120% 120%, color-mix(in srgb, var(--t4), transparent 25%) 0%, transparent 58%),
+        linear-gradient(180deg, var(--bg) 0%, var(--ink1) 45%, var(--ink2) 70%, var(--ink3) 100%);
+      background-blend-mode: screen, screen, screen, screen, normal;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      min-height:100vh;
+    }
+    a{color:inherit; text-decoration:none}
+    .nav{
+      position:sticky; top:0; z-index:20;
+      display:flex; align-items:center; gap:14px;
+      padding:12px 18px;
+      backdrop-filter:saturate(180%) blur(10px);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+      border-bottom:1px solid color-mix(in srgb, var(--bord), transparent 40%);
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px}
+    .brand img{width:22px; height:22px; filter: drop-shadow(0 1px 2px var(--shadow))}
+    .brand .title{font-size:16px}
+    .nav .sp{flex:1}
+    .nav a.btn{
+      padding:8px 12px; border-radius:10px; font-weight:600; border:1px solid var(--bord);
+      background:var(--panel); color:var(--text);
+    }
+    .nav a.btn:hover{background:var(--hover)}
+    .wrap{display:flex; gap:18px; width:100%; padding:16px; align-items:stretch; max-width:1200px; margin:0 auto}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid color-mix(in srgb, var(--bord), transparent 20%);
+      border-radius:16px; padding:16px;
+      box-shadow: 0 10px 30px var(--shadow), inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    .left{flex:0 0 340px}
+    .right{flex:1 1 auto; min-width:0}
+    h1{font-size:20px; margin:0 0 12px; letter-spacing:.3px}
+    label{display:block; font-size:12px; color:var(--muted); margin:10px 0 6px}
+    .input{ position:relative; }
+    .input input{
+      width:100%; padding:10px 12px 10px 36px; border-radius:12px; border:1px solid var(--bord);
+      background:var(--panel-2); color:var(--text); outline:none; transition:.2s;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .input svg{ position:absolute; left:10px; top:50%; transform:translateY(-50%); opacity:.6 }
+    input:focus{border-color:#3759e5; box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+    .row{display:flex; gap:10px}
+    .btn{
+      padding:10px 14px; border:none; border-radius:12px; cursor:pointer; color:#fff; font-weight:700;
+      background:linear-gradient(180deg, var(--acc2), #2563eb); transition:.15s transform ease, .2s box-shadow;
+      box-shadow: 0 10px 24px rgba(37,99,235,.28);
+    }
+    .btn.secondary{background:linear-gradient(180deg,#10b981,#059669); box-shadow:0 10px 24px rgba(16,185,129,.24)}
+    .btn.dim{background:linear-gradient(180deg,#64748b,#475569)}
+    .btn.danger{background:linear-gradient(180deg,#ef4444,#dc2626); box-shadow:0 10px 24px rgba(239,68,68,.28)}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .toolbar{display:flex; gap:10px; align-items:center; margin-bottom:12px}
+    /* 列表最多显示 6 条，超出内部滚动 */
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      max-height:540px;
+      overflow:auto;
+      padding-right:6px;
+    }
+    .item{
+      display:grid; grid-template-columns: 1fr 180px 1fr auto; gap:12px; align-items:center;
+      padding:14px; border:1px dashed color-mix(in srgb, var(--bord), transparent 30%);
+      border-radius:14px; background:rgba(255,255,255,.02);
+      transition:.15s background, .15s border-color;
+    }
+    .item:hover{background:var(--hover); border-color:color-mix(in srgb, var(--bord), transparent 10%)}
+    .meta{font-size:12px; color:var(--muted)}
+    .actions{display:flex; gap:8px}
+    .tag{
+      font-size:12px; color:#a5b4fc; border:1px solid #312e81; padding:4px 8px; border-radius:999px;
+      background:linear-gradient(180deg,#0b1020,#0f1629); box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .stat{color:#a7f3d0}
+    .toast{
+      position:fixed; right:16px; bottom:16px; background:#0f1629; color:#e5e7eb;
+      border:1px solid color-mix(in srgb, var(--bord), transparent 15%); border-radius:12px; padding:10px 12px; opacity:0; transform:translateY(10px);
+      transition:.25s; box-shadow:0 10px 25px var(--shadow); z-index:9999
+    }
+    .toast.show{opacity:1; transform:translateY(0)}
+    .hr{height:1px; background:color-mix(in srgb, var(--bord), transparent 30%); margin:12px 0}
+    @media (max-width:900px){
+      .wrap{flex-direction:column; padding:12px}
+      .left{flex:1 1 auto}
+      .item{grid-template-columns: 1fr 1fr;}
+    }
+    @media (max-width:600px){
+      .list{ max-height:420px; }
+    }
+    </style>
+</head>
+<body>
+  <div class="nav">
+    <div class="brand">
+      <img src="/static/logo.svg" alt="logo"/>
+      <div class="title">孙晨恩的软工作业1</div>
+    </div>
+    <div class="sp"></div>
+    <a class="btn" href="/contacts-ui">首页</a>
+    <a class="btn" href="/docs" target="_blank" rel="noopener">接口文档</a>
+  </div>
+
+  <div class="wrap">
+    <div class="card left">
+      <h1>新增联系人</h1>
+
+      <label>姓名</label>
+      <div class="input">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.761 0 5-2.239 5-5S14.761 2 12 2 7 4.239 7 7s2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1h14v-1c0-2.761-3.134-5-7-5z"/></svg>
+        <input id="name" placeholder="张三" />
+      </div>
+
+      <label>手机（6-15位数字）</label>
+      <div class="input">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>
+        <input id="phone" placeholder="13800138000" />
+      </div>
+
+      <label>邮箱</label>
+      <div class="input">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v.217l-10 5.555L2 6.217V6zm0 2.383V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.383l-9.445 5.245a2 2 0 0 1-1.11.318c-.39 0-.78-.104-1.11-.318L2 8.383z"/></svg>
+        <input id="email" placeholder="name@example.com" />
+      </div>
+
+      <div class="hr"></div>
+      <div class="row">
+        <button class="btn secondary" id="saveBtn" type="button" title="保存">保存</button>
+        <button class="btn dim" id="clearBtn" type="button" title="清空">清空</button>
+      </div>
+    </div>
+
+    <div class="card right">
+      <div class="toolbar">
+        <div class="input" style="flex:1">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 20l-5.6-5.6a7.5 7.5 0 1 0-1.4 1.4L20 21l1-1zM5 10a5 5 0 1 1 10 0A5 5 0 0 1 5 10z"/></svg>
+          <input id="keyword" placeholder="搜索姓名或手机号..." />
+        </div>
+        <button class="btn" id="searchBtn" type="button" title="搜索">搜索</button>
+        <button class="btn dim" id="resetBtn" type="button" title="重置">重置</button>
+        <span class="tag">总数 <span class="stat" id="total">0</span></span>
+      </div>
+
+      <div id="list" class="list"></div>
+      <div id="empty" class="empty" style="display:none; color:var(--muted)">暂无数据</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
